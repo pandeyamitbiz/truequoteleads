@@ -7,8 +7,13 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 Q="${1:-$ROOT/leads/queries/uk-tradespeople-batch1.txt}"
 DEPTH="${2:-2}"
 RAW="$ROOT/leads/out/raw-$(date +%Y%m%d-%H%M).csv"
-# -email: pull published addresses from each business's own website.
-# -lang en-GB / -geo are left to the query text ("... in Leeds, UK").
-"$ROOT/tools/bin/gmaps" -input "$Q" -results "$RAW" -depth "$DEPTH" -email \
-  -lang en -exit-on-inactivity 3m
+# FAST=1 uses plain HTTP (no browser download), and routes via $HTTPS_PROXY when set
+# (needed in sandboxed sessions). -email reads addresses from each business's own site.
+EXTRA=()
+if [ "${FAST:-0}" = "1" ]; then
+  EXTRA+=(-fast-mode -geo "${GEO:-53.4808,-2.2426}" -radius "${RADIUS:-10000}")
+  [ -n "${HTTPS_PROXY:-}" ] && EXTRA+=(-proxies "$HTTPS_PROXY")
+fi
+DISABLE_TELEMETRY=1 "$ROOT/tools/bin/gmaps" -input "$Q" -results "$RAW" -depth "$DEPTH" -email \
+  -exit-on-inactivity 3m "${EXTRA[@]}"
 python3 -I "$ROOT/leads/scripts/split_leads.py" "$RAW"
