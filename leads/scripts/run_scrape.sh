@@ -16,4 +16,5 @@ if [ "${FAST:-0}" = "1" ]; then
 fi
 DISABLE_TELEMETRY=1 "$ROOT/tools/bin/gmaps" -input "$Q" -results "$RAW" -depth "$DEPTH" -email \
   -exit-on-inactivity 3m "${EXTRA[@]}"
+python3 -I "$ROOT/leads/scripts/enrich_emails.py" "$RAW"
 python3 -I "$ROOT/leads/scripts/split_leads.py" "$RAW"
