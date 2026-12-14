@@ -1,0 +1,16 @@
+# This repo is public. Lead lists hold business and personal contact data,
+# so they never go into git.
+output/*
+!output/.gitkeep
+gmaps-output/
+*.csv
+!tools/*.csv
+*.jsonl
+*.resume.json
+
+# Sellbird secrets and data
+sellbird/.env
+sellbird/app/
+.env
+.venv/
+__pycache__/
