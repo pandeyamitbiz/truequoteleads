@@ -1,0 +1,11 @@
+# Upstream tools are cloned/built by tools/setup.sh, never committed (Sellbird is AGPL-3.0)
+tools/gmaps-scraper/
+tools/sellbird/
+tools/bin/
+.venv/
+# Lead data is personal data (UK GDPR): keep it out of git
+leads/out/*
+!leads/out/.gitkeep
+gmaps-output/
+.env
+*.db

@@ -1,0 +1,57 @@
+# TrueQuote x Sellbird. Copied to tools/sellbird/sellbird.local.yaml by tools/setup.sh.
+# Anything marked TODO is a fact only the founder knows: fill it in before `sellbird run`.
+
+persona:
+  name: "TODO your first name"
+  company: "TrueQuote"
+  role: "Founder"
+  email: "TODO you@your-sending-domain.co.uk"   # use a separate sending domain, not your main one
+  linkedin: ""
+  tone: "plain, friendly, brief, like a tradesperson talking to another"
+
+product:
+  name: "TrueQuote"
+  description: "TODO one or two sentences: what TrueQuote does for a tradesperson (e.g. quotes sent from the phone)"
+  pricing: "TODO"
+  objection_responses:
+    "not interested": "No problem at all. Thanks for letting me know, I won't email again."
+  key_benefits:
+    - "TODO benefit 1"
+    - "TODO benefit 2"
+  offer:
+    primary: "TODO"
+    entry: "TODO e.g. free trial for the first 100 customers"
+    goal: "get_reply"
+    booking_method: "ask_preference"
+    booking_url: ""
+
+icp:
+  industries: ["Plumbing", "Electrical", "Gas engineering", "Roofing", "Building"]
+  company_size: "1-20 employees"
+  titles: ["Owner", "Director", "Managing Director"]
+  geography: ["United Kingdom"]
+
+channels:
+  email:
+    enabled: true
+    provider: "gmail"
+    max_daily_sends: 20            # small: first 100 customers, protect the new domain
+    require_approval: true         # NOTHING SENDS WITHOUT YOUR YES. Do not change.
+    send_to_risky: false
+    link_domains: []               # TODO add truequote domain(s) so links are not held
+    send_window:
+      start: "08:00"
+      end: "17:00"
+      weekdays_only: true
+      recipient_timezone: true
+
+compliance:
+  # PECR requires clear sender identity and a postal address / contact route.
+  postal_address: "TODO registered business address"
+  opt_out_line: "If this isn't for you, reply 'no' and I won't email you again."
+  do_not_contact: []
+  precleared:
+    enabled: true                  # per-recipient UK PECR check; sole traders get held back
+    sender_country: "GB"
+    address_source: "scraped"      # addresses come from company websites via the scraper
+    prospect_country: "GB"
